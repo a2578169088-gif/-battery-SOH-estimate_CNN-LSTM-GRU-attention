@@ -1,0 +1,48 @@
+{
+    "data": {
+        "seq_len": 256,
+        "feature_dim": 5,
+        "train_ratio": 0.65,
+        "val_ratio": 0.20,
+        "test_ratio": 0.15,
+        "data_paths": {
+            "MIT_discharge": "D:/CNN+LSTM+ATTENTION/重采样后数据/1-MIT/project_1_discharge_resample_V"
+        },
+        "column_mapping": {
+            "电压/V": "volt",
+            "电流/A": "current",
+            "温度/°C": "temp",
+            "Q/Ah": "quantity",
+            "IC/(Ah/V)": "dqdv",
+            "SOH": "capacity"
+        }
+    },
+    "model": {
+        "cnn_layers": 2,
+        "cnn_channels": 32,
+        "kernel_size": 3,
+        "lstm_hidden": 64,
+        "lstm_layers": 1,
+        "dropout": 0.4,
+        "use_batchnorm": true,
+        "fc_hidden": 32
+    },
+    "training": {
+        "batch_size": 128,
+        "epochs": 50,
+        "learning_rate": 0.0003,
+        "lr_factor": 0.5,
+        "lr_patience": 8,
+        "lr_min": 1e-6,
+        "early_stop_patience": 20,
+        "early_stop_min_delta": 0.0001,
+        "random_seed": 44,
+        "device": "cuda",
+        "log_interval": 5
+    },
+    "output": {
+        "output_dir": "./output",
+        "save_figures": true,
+        "save_logs": true
+    }
+}
